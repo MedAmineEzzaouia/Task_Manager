@@ -104,7 +104,7 @@ public class AuthController : ControllerBase
         var options = new CookieOptions
         {
             HttpOnly = true,
-            SameSite = SameSiteMode.Lax,
+            SameSite = _env.IsDevelopment() ? SameSiteMode.Lax : SameSiteMode.None,
             Secure = !_env.IsDevelopment(),
             Expires = DateTimeOffset.UtcNow.AddDays(7)
         };
